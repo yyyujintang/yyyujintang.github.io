@@ -954,11 +954,24 @@
   color: $gray;
 }
 
+.ddl-kind {
+  margin-top: 0.1em;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: lighten($gray, 10%);
+}
+
 .ddl-meta {
   margin-top: 0.15em;
   font-size: 0.8em;
   color: lighten($gray, 12%);
   line-height: 1.4;
+}
+
+.ddl-meta--warn {
+  color: $est-amber;
 }
 
 .ddl-source {

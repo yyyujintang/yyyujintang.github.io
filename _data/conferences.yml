@@ -1,11 +1,11 @@
 # AI conference deadlines (ML / NLP / CV), from github.com/ccfddl/ccf-deadlines
-# deadline_utc is the absolute instant; the page counts down to it in the browser,
-# so the countdown is live on every visit without rebuilding the site.
+# The countdown targets the SUBMISSION deadline (for *ACL venues, the ARR cycle
+# deadline) -- not the later commitment deadline, which only accepts papers that
+# already have ARR reviews.
 #
-# status: confirmed = date published by the venue
-#         estimated = not announced yet; the last edition's date rolled forward one
-#                     cycle (two years for the biennial ICCV and ECCV)
-# Replace an estimate with the official date as soon as the CFP is out.
+# status: confirmed = published by the venue
+#         estimated = not announced; last edition's submission date rolled forward
+#                     one cycle (two years for the biennial ICCV and ECCV)
 
 ML:
 - name: ICML
@@ -18,6 +18,7 @@ ML:
   link: https://icml.cc/Conferences/2027
   date: August 2-4, 2027
   place: Riocentro, Rio de Janeiro, Brazil
+  kind: ''
 - name: NeurIPS
   full: Conference on Neural Information Processing Systems
   status: estimated
@@ -30,6 +31,7 @@ ML:
   link: https://neurips.cc/Conferences/2026
   date: ''
   place: ''
+  kind: ''
 - name: ICLR
   full: International Conference on Learning Representations
   status: estimated
@@ -42,18 +44,8 @@ ML:
   link: https://iclr.cc/Conferences/2027
   date: ''
   place: ''
+  kind: ''
 NLP:
-- name: NAACL
-  full: The Annual Conference of the North American Chapter of the Association for
-    Computational Linguistics
-  status: confirmed
-  year: 2027
-  deadline_local: '2026-12-23 23:59:59'
-  tz: UTC-12
-  deadline_utc: '2026-12-24T11:59:59Z'
-  link: https://2027.naacl.org/
-  date: June 1-5, 2027
-  place: San Francisco, California, USA
 - name: ACL
   full: Annual Meeting of the Association for Computational Linguistics
   status: confirmed
@@ -64,18 +56,35 @@ NLP:
   link: https://2027.aclweb.org/
   date: August 20-22, 2027
   place: Kyoto, Japan
+  kind: ARR submission
 - name: EMNLP
   full: The annual Conference on Empirical Methods in Natural Language Processing
   status: estimated
   year: 2027
-  deadline_local: '2027-08-02 23:59:59'
+  deadline_local: '2027-05-25 23:59:59'
   tz: UTC-12
-  deadline_utc: '2027-08-03T11:59:59Z'
+  deadline_utc: '2027-05-26T11:59:59Z'
   based_on: EMNLP 2026
-  based_on_date: 02 Aug 2026
+  based_on_date: 25 May 2026
   link: https://2026.emnlp.org/
   date: ''
   place: ''
+  kind: ARR submission
+- name: NAACL
+  full: The Annual Conference of the North American Chapter of the Association for
+    Computational Linguistics
+  status: estimated
+  year: 2028
+  deadline_local: '2027-10-12 23:59:59'
+  tz: UTC-12
+  deadline_utc: '2027-10-13T11:59:59Z'
+  based_on: NAACL 2027
+  based_on_date: 12 Oct 2026
+  link: https://2027.naacl.org/
+  date: ''
+  place: ''
+  kind: ARR submission
+  open_commit: NAACL 2027 commitment closes 23 Dec 2026 (ARR-reviewed papers only)
 CV:
 - name: ICCV
   full: IEEE International Conference on Computer Vision
@@ -86,9 +95,10 @@ CV:
   deadline_utc: '2027-03-08T09:59:59Z'
   based_on: ICCV 2025
   based_on_date: 08 Mar 2025
-  link: https://iccv.thecvf.com/Conferences/2027
+  link: https://iccv.thecvf.com/Conferences/2025
   date: ''
   place: ''
+  kind: ''
 - name: CVPR
   full: IEEE/CVF Conference on Computer Vision and Pattern Recognition
   status: estimated
@@ -101,6 +111,7 @@ CV:
   link: https://cvpr.thecvf.com/Conferences/2027
   date: ''
   place: ''
+  kind: ''
 - name: ECCV
   full: European Conference on Computer Vision
   status: estimated
@@ -113,3 +124,4 @@ CV:
   link: https://eccv.ecva.net/
   date: ''
   place: ''
+  kind: ''
