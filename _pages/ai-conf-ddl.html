@@ -6,7 +6,7 @@ author_profile: true
 
 <h1 id="ai-conf-ddl">AI Conference Deadlines</h1>
 
-<p class="ddl-intro">Countdowns to the next <b>submission</b> deadline for the main ML, NLP and CV venues. For *ACL venues this is the ARR cycle deadline, not the later commitment deadline, which only accepts papers that already have ARR reviews. The countdown is computed in your browser, so it is live every time you open the page. Deadlines are shown in your local time; hover a date to see the official one.</p>
+<p class="ddl-intro">Countdowns to the next <b>submission</b> deadline for the main ML, NLP and CV venues. The countdown is computed in your browser, so it is live every time you open the page. Deadlines are shown in your local time; hover a date to see the official one.</p>
 
 <div class="ddl-grid">
 {% for track in site.data.conferences %}
@@ -21,7 +21,6 @@ author_profile: true
       </div>
       <div class="ddl-count" data-count>&nbsp;</div>
       <div class="ddl-when" title="{{ c.deadline_local }} {{ c.tz }}" data-local>{{ c.deadline_local }} {{ c.tz }}</div>
-      {% if c.kind %}<div class="ddl-kind">{{ c.kind }}</div>{% endif %}
       {% if c.status == 'estimated' %}
       <div class="ddl-meta">Estimated from {{ c.based_on }} ({{ c.based_on_date }})</div>
       {% else %}
@@ -38,6 +37,7 @@ author_profile: true
 <p class="ddl-legend">
   <span class="ddl-key ddl-key--ok"></span> Official date from the venue
   <span class="ddl-key ddl-key--est"></span> <b>Estimated</b> &mdash; not announced yet, so the last edition's date is rolled forward one cycle (two years for ICCV and ECCV). Treat it as a planning guess, not a deadline.
+  <br>NLP countdowns target the <b>ARR cycle submission</b> deadline, not the later venue commitment deadline, which accepts only papers that already carry ARR reviews.
 </p>
 
 <script>

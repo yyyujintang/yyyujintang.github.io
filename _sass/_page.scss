@@ -857,7 +857,13 @@
   letter-spacing: 0.04em;
 }
 
+.ddl-col {
+  display: flex;
+  flex-direction: column;
+}
+
 .ddl-card {
+  flex: 1 1 auto;        // stretch so every column ends on the same line
   margin-bottom: 0.7em;
   padding: 0.75em 0.9em;
   border: 1px solid $border-color;
@@ -954,14 +960,6 @@
   color: $gray;
 }
 
-.ddl-kind {
-  margin-top: 0.1em;
-  font-size: 0.75em;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: lighten($gray, 10%);
-}
 
 .ddl-meta {
   margin-top: 0.15em;

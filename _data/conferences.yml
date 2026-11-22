@@ -84,7 +84,7 @@ NLP:
   date: ''
   place: ''
   kind: ARR submission
-  open_commit: NAACL 2027 commitment closes 23 Dec 2026 (ARR-reviewed papers only)
+  open_commit: NAACL 2027 commitment closes 23 Dec 2026
 CV:
 - name: ICCV
   full: IEEE International Conference on Computer Vision
