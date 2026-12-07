@@ -24,7 +24,7 @@ redirect_from:
 
 <p>I worked as a research intern at Alibaba DAMO Academy, mentored by Dr. <strong><a href="https://scholar.google.com/citations?user=9o5r8bUAAAAJ&hl=zh-CN">Tian Zhou</a></strong>. I also served as a Visiting Student with Prof. <strong><a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ&hl=zh-CN">Ming-Hsuan Yang</a></strong> at UC Merced and Google DeepMind and Prof. <strong><a href="https://scholar.google.com/citations?user=syoPhv8AAAAJ&hl=zh-CN">Chao Ma</a></strong> at Shanghai Jiao Tong University. I have previously collaborated with Prof. <strong><a href="https://scholar.google.com.hk/citations?user=SSI90d4AAAAJ&hl=en">Lu Qi</a></strong> and Dr. <strong><a href="https://scholar.google.com/citations?user=FL3ReD0AAAAJ&hl=zh-CN">Xiangtai Li</a></strong> at TikTok, as well as with Prof. <strong><a href="https://scholar.google.com/citations?user=bMedjfUAAAAJ&hl=en">Junwei Liang</a></strong> at AI Thrust, HKUST(GZ).</p>
 
-<p><strong class="accent-red">Language cannot carry everything an agent sees.</strong> I build agentic systems that remember what words leave out, and study how to <strong>measure</strong> that memory, <strong>represent</strong> it efficiently, and <strong>learn</strong> to use it:</p>
+<p><strong class="accent-red">Language cannot carry everything an agent sees.</strong> I build agentic systems that remember what words leave out, and study how to <strong>measure</strong> visual memory, <strong>represent</strong> it efficiently, and <strong>learn</strong> to use it:</p>
 
 <ul>
 <li>(1) <strong>Evaluating visual memory for agentic systems</strong></li>
