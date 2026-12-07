@@ -977,3 +977,63 @@
   font-size: 0.85em;
   color: $gray;
 }
+
+/* resource links and foldable citation on a publication entry */
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 0.35em;
+
+  a {
+    padding: 0.1em 0.6em;
+    border: 1px solid $dartmouth-green;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: 600;
+    line-height: 1.6;
+    color: $dartmouth-green;
+
+    &:hover {
+      background: $dartmouth-green;
+      color: #fff;
+    }
+  }
+}
+
+.page__content .pub-links a {
+  border-bottom: 1px solid $dartmouth-green;
+}
+
+.pub-cite {
+  margin-top: 0.4em;
+
+  summary {
+    display: inline-block;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: $gray;
+    cursor: pointer;
+
+    &:hover {
+      color: $dartmouth-green;
+    }
+  }
+
+  pre {
+    margin: 0.4em 0 0;
+    padding: 0.6em 0.8em;
+    overflow-x: auto;
+    border-radius: $border-radius;
+    background: $lighter-gray;
+    font-size: 0.78em;
+    line-height: 1.5;
+  }
+}
+
+/* small brand mark sitting on the text baseline */
+.inline-logo {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.17em;
+}

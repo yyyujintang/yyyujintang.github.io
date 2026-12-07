@@ -16,27 +16,52 @@ redirect_from:
 
 <div id='about-me'>
 
-<p class="last-updated"><img src="images/dartmouth-mark.png" alt="Dartmouth College" class="dartmouth-mark"><em>Last updated: 17 November 2026</em></p>
+<p class="last-updated"><img src="images/dartmouth-mark.png" alt="Dartmouth College" class="dartmouth-mark"><em>Last updated: 6 December 2026</em></p>
 
-<p>I am a second-year Ph.D. student in Computer Science at <strong><a href="https://home.dartmouth.edu">Dartmouth College</a></strong>. I am a member of the <strong><a href="https://www.sahaslab.com/">SAHAS Lab</a></strong>, where I am honored to be advised by Prof. <strong><a href="https://nsingh1.host.dartmouth.edu/">Nikhil Singh</a></strong> and build <strong class="accent-red">agentic AI algorithms and systems</strong>.</p>
+<p>I am a second-year Ph.D. student in Computer Science at <strong><a href="https://home.dartmouth.edu">Dartmouth College</a></strong>. I am a member of the <strong><a href="https://www.sahaslab.com/">SAHAS Lab</a></strong>, where I am honored to be advised by Prof. <strong><a href="https://nsingh1.host.dartmouth.edu/">Nikhil Singh</a></strong> and build <strong class="accent-red">agentic systems with visual memory</strong>.</p>
 
 <p>Before Dartmouth, I received my M.Sc. in Data Science from <strong><a href="https://www.cuhk.edu.cn/en">The Chinese University of Hong Kong, Shenzhen</a></strong>, and my B.Eng. in Biomedical Engineering from <strong><a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a></strong>.</p>
 
 <p>I worked as a research intern at Alibaba DAMO Academy, mentored by Dr. <strong><a href="https://scholar.google.com/citations?user=9o5r8bUAAAAJ&hl=zh-CN">Tian Zhou</a></strong>. I also served as a Visiting Student with Prof. <strong><a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ&hl=zh-CN">Ming-Hsuan Yang</a></strong> at UC Merced and Google DeepMind and Prof. <strong><a href="https://scholar.google.com/citations?user=syoPhv8AAAAJ&hl=zh-CN">Chao Ma</a></strong> at Shanghai Jiao Tong University. I have previously collaborated with Prof. <strong><a href="https://scholar.google.com.hk/citations?user=SSI90d4AAAAJ&hl=en">Lu Qi</a></strong> and Dr. <strong><a href="https://scholar.google.com/citations?user=FL3ReD0AAAAJ&hl=zh-CN">Xiangtai Li</a></strong> at TikTok, as well as with Prof. <strong><a href="https://scholar.google.com/citations?user=bMedjfUAAAAJ&hl=en">Junwei Liang</a></strong> at AI Thrust, HKUST(GZ).</p>
 
-<p>My Ph.D. research builds <strong class="accent-red">agentic AI algorithms and systems</strong>, along three directions:</p>
+<p><strong class="accent-red">Language cannot carry everything an agent sees.</strong> I build agentic systems that remember what words leave out, and study how to <strong>measure</strong> that memory, <strong>represent</strong> it efficiently, and <strong>learn</strong> to use it:</p>
 
 <ul>
-<li>(1) <strong>Long-Horizon Multimodal Agent Memory</strong></li>
-<li>(2) <strong>Long-Horizon Agentic RL</strong></li>
-<li>(3) <strong>Agentic AI System Security</strong></li>
+<li>(1) <strong>Evaluating visual memory for agentic systems</strong></li>
+<li>(2) <strong>Efficient visual memory representation</strong></li>
+<li>(3) <strong>Long-horizon agentic RL</strong></li>
 </ul>
 
 <div class="collab-call">
-<p>I am looking for <strong>strongly self-motivated students</strong> for research collaboration on <strong>long-horizon agent memory</strong>, <strong>agentic RL</strong>, and <strong>agentic AI system security</strong>. I am happy to work with <strong>master's</strong> and <strong>undergraduate</strong> students. If you know how to build fundamental AI algorithms or systems, we should talk. Welcome to send me a <strong>human-written email</strong> to <a href="mailto:yujin.tang.gr@dartmouth.edu">yujin.tang.gr@dartmouth.edu</a>.</p>
-<p>I am also open to research collaborations on all three directions, and I am looking for a <strong>Summer 2027 internship</strong> in the U.S. on <strong>AI agents</strong>.</p>
+<p>I am looking for <strong>strongly self-motivated students</strong> for research collaboration on <strong>visual memory for agents</strong> &mdash; evaluating it, representing it efficiently, and learning to use it. I am happy to work with <strong>master's</strong> and <strong>undergraduate</strong> students. Welcome to send me a <strong>human-written email</strong> to <a href="mailto:yujin.tang.gr@dartmouth.edu">yujin.tang.gr@dartmouth.edu</a>.</p>
+<p>I am open to collaborations on all three directions, and I am looking for a <strong>Summer 2027 internship</strong> in the U.S. on <strong>AI agents</strong>.</p>
 </div>
 
+</div>
+
+# News
+
+{: #news .section-title .section-title-news}
+
+<div class="news-scroll-container">
+<ul class="news-list">
+<li><em>2026.12</em>:  📚📚 Yujin launched <img src="images/xenflow-logo.svg" alt="" class="inline-logo"> <strong>XenFlow</strong>, a place for her daily reading notes. <a href="https://xenflow.org/en/"><strong>Website</strong></a></li>
+<li><em>2026.11</em>:  🌎🌎 We released <strong>Always-On Personal Intelligence: A Roadmap Towards Continuing, Self-Evolving Loops</strong>, a survey and roadmap on continuing, self-evolving agents. <a href="https://preprints.org/manuscript/202611.0793"><strong>Paper</strong></a> <a href="https://always-on-intelligence.github.io"><strong>Website</strong></a> <a href="https://github.com/Always-On-Intelligence/awesome-always-on-personal-intelligence"><strong>Reading List</strong></a></li>
+<li><em>2026.09</em>:  🎉🎉 One paper on MLLM interpretability is accepted by NeurIPS 2026. Congratulations to Chenming! <a href="https://arxiv.org/abs/2609.24209"><strong>Paper</strong></a></li>
+<li><em>2026.08</em>:  🎉🎉 DMV-Bench is accepted by EMNLP 2026. <a href="https://yyyujintang.github.io/DMV-Bench/"><strong>Website</strong></a></li>
+<li><em>2026.07</em>:  🚀🚀 DMV-Bench is online, the first interactive benchmark for multimodal-agent visual memory. <a href="https://arxiv.org/abs/2606.27499"><strong>Paper</strong></a> <a href="https://github.com/yyyujintang/DMV-Bench"><strong>Code</strong></a> <a href="https://huggingface.co/datasets/yyyujintang/DMV-Bench-Images"><strong>HuggingFace</strong></a> <img src="https://img.shields.io/github/stars/yyyujintang/DMV-Bench" alt="Stars"></li>
+<li><em>2026.06</em>:  🎉🎉 PDR / PredGS is accepted by ECCV 2026. <a href="https://arxiv.org/abs/2606.31050"><strong>Paper</strong></a> <a href="https://github.com/yyyujintang/PredGS"><strong>Code</strong></a> <img src="https://img.shields.io/github/stars/yyyujintang/PredGS" alt="Stars"></li>
+<li><em>2026.06</em>:  📄📄 Our <a href="https://github.com/TROUBADOUR000/Awesome-Agentic-Time-Series/blob/main/The%20Landscape%20of%20Agentic%20Time%20Series%20Systems.pdf">survey</a> <strong>The Landscape of Agentic Time Series Systems: Architectures, Reliability, and Frontiers</strong> is released! See the PDF in the <a href="https://github.com/TROUBADOUR000/Awesome-Agentic-Time-Series">repository</a> <img src="https://img.shields.io/github/stars/TROUBADOUR000/Awesome-Agentic-Time-Series" alt="Stars">.</li>
+<li><em>2026.04</em>:  📚📚 Yujin created <a href="https://github.com/yyyujintang/Awesome-Agent-Memory-Papers">Awesome-Agent-Memory-Papers</a> <img src="https://img.shields.io/github/stars/yyyujintang/Awesome-Agent-Memory-Papers.svg" alt="Stars">, a curated list of papers on agent memory research. A companion <a href="https://yyyujintang.github.io/Awesome-Agent-Memory-Papers/">website</a> provides organized and filterable browsing of the papers. Also synced to my <a href="https://jenny-blog-eight.vercel.app/">blog</a>. Hope it helps!</li>
+<li><em>2026.01</em>:  🎉🎉 One paper is accepted by ICLR 2026.</li>
+<li><em>2026.01</em>:  🎉🎉 PredFormer is accepted by TMLR 2026.</li>
+<li><em>2025.09</em>:  🎓🎓 Yujin enrolled in Dartmouth College as a Ph.D. student in Computer Science.</li>
+<li><em>2025.03</em>:  🔬🔬 Yujin joined Alibaba DAMO Academy as a research intern.</li>
+<li><em>2024.10</em>:  🎉🎉 PredFormer is available! This is the first pure-transformer based model in spatial-temporal predictive learning, which is recurrent-free and convolution-free, outperforming previous models by large margins with superior efficiency. <a href="https://arxiv.org/abs/2410.04733"><strong>Paper</strong></a> <a href="https://github.com/yyyujintang/PredFormer"><strong>Code</strong></a> <img src="https://img.shields.io/github/stars/yyyujintang/PredFormer" alt="Stars"></li>
+<li><em>2024.04</em>:  🎉🎉 VMRNN is accepted by CVPRW 2024.</li>
+<li><em>2024.03</em>:  🎉🎉 PostRainBench is accepted by ICLRW 2024.</li>
+<li><em>2024.01</em>:  🎉🎉 Yujin created Awesome-Mamba-Papers repository. <strong>This is the first Awesome Mamba repository and promotes Mamba related research</strong>. <a href="https://github.com/yyyujintang/Awesome-Mamba-Papers">Link</a> <img src="https://img.shields.io/github/stars/yyyujintang/Awesome-Mamba-Papers" alt="Stars"></li>
+</ul>
 </div>
 
 # Educations
@@ -127,59 +152,43 @@ redirect_from:
 
 </div>
 
-# News
-
-{: #news .section-title .section-title-news}
-
-<div class="news-scroll-container">
-<ul class="news-list">
-<li><em>2026.11</em>:  🌎🌎 We released <strong>Always-On Personal Intelligence: A Roadmap Towards Continuing, Self-Evolving Loops</strong>, a survey and roadmap on continuing, self-evolving agents. <a href="https://preprints.org/manuscript/202611.0793"><strong>Paper</strong></a> <a href="https://always-on-intelligence.github.io"><strong>Website</strong></a> <a href="https://github.com/Always-On-Intelligence/awesome-always-on-personal-intelligence"><strong>Reading List</strong></a></li>
-<li><em>2026.09</em>:  🎉🎉 One paper on MLLM interpretability is accepted by NeurIPS 2026. Congratulations to Chenming! <a href="https://arxiv.org/abs/2609.24209"><strong>Paper</strong></a></li>
-<li><em>2026.08</em>:  🎉🎉 DMV-Bench is accepted by EMNLP 2026.</li>
-<li><em>2026.07</em>:  🚀🚀 DMV-Bench is online, the first interactive benchmark for multimodal-agent visual memory. <a href="https://arxiv.org/abs/2606.27499"><strong>Paper</strong></a> <a href="https://github.com/yyyujintang/DMV-Bench"><strong>Code</strong></a> <a href="https://huggingface.co/datasets/yyyujintang/DMV-Bench-Images"><strong>HuggingFace</strong></a> <img src="https://img.shields.io/github/stars/yyyujintang/DMV-Bench" alt="Stars"></li>
-<li><em>2026.06</em>:  🎉🎉 PDR / PredGS is accepted by ECCV 2026. <a href="https://arxiv.org/abs/2606.31050"><strong>Paper</strong></a> <a href="https://github.com/yyyujintang/PredGS"><strong>Code</strong></a> <img src="https://img.shields.io/github/stars/yyyujintang/PredGS" alt="Stars"></li>
-<li><em>2026.06</em>:  📄📄 Our <a href="https://github.com/TROUBADOUR000/Awesome-Agentic-Time-Series/blob/main/The%20Landscape%20of%20Agentic%20Time%20Series%20Systems.pdf">survey</a> <strong>The Landscape of Agentic Time Series Systems: Architectures, Reliability, and Frontiers</strong> is released! See the PDF in the <a href="https://github.com/TROUBADOUR000/Awesome-Agentic-Time-Series">repository</a> <img src="https://img.shields.io/github/stars/TROUBADOUR000/Awesome-Agentic-Time-Series" alt="Stars">.</li>
-<li><em>2026.04</em>:  📚📚 Yujin created <a href="https://github.com/yyyujintang/Awesome-Agent-Memory-Papers">Awesome-Agent-Memory-Papers</a> <img src="https://img.shields.io/github/stars/yyyujintang/Awesome-Agent-Memory-Papers.svg" alt="Stars">, a curated list of papers on agent memory research. A companion <a href="https://yyyujintang.github.io/Awesome-Agent-Memory-Papers/">website</a> provides organized and filterable browsing of the papers. Also synced to my <a href="https://jenny-blog-eight.vercel.app/">blog</a>. Hope it helps!</li>
-<li><em>2026.01</em>:  🎉🎉 One paper is accepted by ICLR 2026.</li>
-<li><em>2026.01</em>:  🎉🎉 PredFormer is accepted by TMLR 2026.</li>
-<li><em>2025.09</em>:  🎓🎓 Yujin enrolled in Dartmouth College as a Ph.D. student in Computer Science.</li>
-<li><em>2025.03</em>:  🔬🔬 Yujin joined Alibaba DAMO Academy as a research intern.</li>
-<li><em>2024.10</em>:  🎉🎉 PredFormer is available! This is the first pure-transformer based model in spatial-temporal predictive learning, which is recurrent-free and convolution-free, outperforming previous models by large margins with superior efficiency. <a href="https://arxiv.org/abs/2410.04733"><strong>Paper</strong></a> <a href="https://github.com/yyyujintang/PredFormer"><strong>Code</strong></a> <img src="https://img.shields.io/github/stars/yyyujintang/PredFormer" alt="Stars"></li>
-<li><em>2024.04</em>:  🎉🎉 VMRNN is accepted by CVPRW 2024.</li>
-<li><em>2024.03</em>:  🎉🎉 PostRainBench is accepted by ICLRW 2024.</li>
-<li><em>2024.01</em>:  🎉🎉 Yujin created Awesome-Mamba-Papers repository. <strong>This is the first Awesome Mamba repository and promotes Mamba related research</strong>. <a href="https://github.com/yyyujintang/Awesome-Mamba-Papers">Link</a> <img src="https://img.shields.io/github/stars/yyyujintang/Awesome-Mamba-Papers" alt="Stars"></li>
-</ul>
-</div>
-
 # Building Agentic AI Intelligence
 
 {: #agentic-ai .section-title .section-title-publication}
 
-<p>I build <strong class="accent-red">agentic AI algorithms and systems</strong>.</p>
+<p>Agents that remember what words leave out: <strong class="accent-red">measuring</strong> visual memory, <strong class="accent-red">representing</strong> it efficiently, and <strong class="accent-red">learning</strong> to use it.</p>
 
-<h3 class="pub-subhead">Project: Long-Horizon Multimodal Agent Memory</h3>
+<h3 class="pub-subhead">Project: Evaluating Visual Memory for Agents</h3>
 
 <div class="publication-list">
 
 <div class="pub-item">
 <div class="pub-thumb"><img src="images/publications/dmv-bench.png" alt="DMV-Bench teaser" loading="lazy"></div>
 <div class="pub-body">
-<div class="pub-title"><a href="https://arxiv.org/abs/2606.27499">DMV-Bench: Diagnosing Long-Horizon Multimodal Agents' Visual Memory with Incidental Cue Injection</a></div>
+<div class="pub-title"><a href="https://yyyujintang.github.io/DMV-Bench/">DMV-Bench: Diagnosing Long-Horizon Multimodal Agents' Visual Memory with Incidental Cue Injection</a></div>
 <div class="pub-authors"><strong>Yujin Tang</strong>, Chenming Shang, Ruize Xu, Nikhil Singh.</div>
 <div class="pub-venue"><em>Conference on Empirical Methods in Natural Language Processing</em> (<strong>EMNLP</strong>), 2026.</div>
+<div class="pub-links">
+<a href="https://yyyujintang.github.io/DMV-Bench/">Website</a>
+<a href="https://aclanthology.org/2026.emnlp-main.1892/">Paper</a>
+<a href="https://arxiv.org/abs/2606.27499">arXiv</a>
+<a href="https://github.com/yyyujintang/DMV-Bench">Code</a>
+<a href="https://huggingface.co/datasets/yyyujintang/DMV-Bench-Images">Dataset</a>
+</div>
 <div class="pub-note">The first interactive benchmark for visual memory in multimodal agents: over chains of sessions spanning 22 to about 1,250 steps, agents must later recall incidental cues that exist only in the pixels. We also propose DualMem, a memory with parallel visual and verbal codes.</div>
+<details class="pub-cite">
+<summary>BibTeX</summary>
+<pre>@inproceedings{tangdmvbench2026,
+  title     = {DMV-Bench: Diagnosing Long-Horizon Multimodal Agents' Visual Memory with Incidental Cue Injection},
+  author    = {Tang, Yujin and Shang, Chenming and Xu, Ruize and Singh, Nikhil},
+  booktitle = {EMNLP 2026},
+  year      = {2026}
+}</pre>
+</details>
 </div>
 </div>
 
 </div>
-
-<p class="proj-soon">More coming soon.</p>
-
-<h3 class="pub-subhead">Project: Long-Horizon Agentic RL</h3>
-
-<p class="proj-soon">More coming soon.</p>
-
-<h3 class="pub-subhead">Project: Agentic AI System Security</h3>
 
 <p class="proj-soon">More coming soon.</p>
 
@@ -204,16 +213,6 @@ redirect_from:
 </div>
 
 </div>
-
-# Earlier Work: Predicting the Future
-
-{: #earlier-work .section-title .section-title-publication}
-
-<p>Before moving to agents, I worked on <strong>predicting how the world unfolds</strong> &mdash; spatiotemporal and time series forecasting.</p>
-
-<p><strong>As first author:</strong> <a href="https://arxiv.org/abs/2403.16536">VMRNN</a> (<span class="venue">CVPR Workshop 2024</span>) paired Vision Mamba with LSTM for spatiotemporal forecasting; <a href="https://arxiv.org/abs/2410.04733">PredFormer</a> (<span class="venue">TMLR 2026</span>) showed a pure transformer can beat recurrent and convolutional video prediction models; <a href="https://arxiv.org/abs/2606.31050">PredGS</a> (<span class="venue">ECCV 2026</span>) learned video dynamics through differentiable rendering. I also built <a href="https://arxiv.org/abs/2310.02676">PostRainBench</a> (<span class="venue">ICLR Workshop 2024</span>) for precipitation forecasting.</p>
-
-<p><strong>As collaborator:</strong> distribution-aware alignment for time series forecasting (<span class="venue">ICLR 2026</span>), <a href="https://arxiv.org/abs/2310.00655">PatchMixer</a> (<span class="venue">IJCAI Workshop 2024</span>), and early work on proteomics-based cancer diagnosis (<span class="venue">MICCAI 2020</span>).</p>
 
 # Publications
 
@@ -317,7 +316,6 @@ redirect_from:
 * Born and raised in **Dazhou, Sichuan, China**. A **first-generation** undergraduate and Ph.D. in my family.
 * Now based in **Hanover, NH**. Before that I lived in Dazhou, Mianyang, Shanghai, Shenzhen, Guangzhou and Hangzhou. **Shenzhen** is my favorite.
 * I love thinking and writing. *"The limits of my language mean the limits of my world."* / 语言的边界就是思想的边界。
-* **100k+ followers** on Chinese social media. Learning by sharing.
 * Looking for startup co-founders (**CTO**, **MTS**) and a life partner. Email me if you are interested.
 
 <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=DpZkNL3LsLmeQRxUKn0lTTI5TvgkpddDlnJpErWoftQ&cl=ffffff&w=a"></script>

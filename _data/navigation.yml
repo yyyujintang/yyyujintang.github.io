@@ -14,3 +14,7 @@ main:
 
   - title: "AI Conf DDL"
     url: "/ai-conf-ddl.html"
+
+  - title: "XenFlow"
+    url: "https://xenflow.org/en/"
+    external: true
