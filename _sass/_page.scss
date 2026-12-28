@@ -1226,9 +1226,15 @@
 }
 
 .tl__org {
-  color: $dartmouth-green;
+  color: $dartmouth-green;        // Dartmouth keeps the site green
   font-weight: 700;
   font-size: 0.95em;
+}
+
+.page__content {
+  .tl__org--sjtu    { color: $org-sjtu; }
+  .tl__org--alibaba { color: $org-alibaba; }
+  .tl__org--cuhksz  { color: $org-cuhksz; }
 }
 
 .tl__role {

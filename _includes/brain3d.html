@@ -35,11 +35,14 @@ const NAME = {eye:'Eye', lgn:'LGN', v1:'V1', v4:'V4', it:'IT', dorsal:'Parietal'
 let cur = 'ventral';
 const msg = t => $('b3msg').textContent = t;
 
+// build the tabs once, then only flip aria-pressed: re-rendering innerHTML on
+// every click would destroy the button the user just activated, losing focus
+$('flows').innerHTML = FLOWS.map(x =>
+  `<button type="button" data-flow="${x.id}" aria-pressed="${x.id==cur}" title="${x.full}">${x.n}</button>`).join('');
 function txt(){
-  $('flows').innerHTML = FLOWS.map(x =>
-    `<button data-flow="${x.id}" aria-pressed="${x.id==cur}" title="${x.full}">${x.n}</button>`).join('');
+  $('flows').querySelectorAll('button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.flow === cur)));
 }
-txt();
 $('flows').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) { cur = b.dataset.flow; txt(); if (window.B3) B3.set(); }
@@ -120,7 +123,11 @@ if (R) {
 
  // drag to rotate
  let drag = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
- wrap.addEventListener('pointerdown', e => { drag=[e.clientX,e.clientY,G.rotation.y,G.rotation.x];
+ wrap.addEventListener('pointerdown', e => {
+   // the pathway tabs live inside the canvas wrapper: a press on one is not a drag,
+   // and must not capture the pointer or stop the idle rotation
+   if (e.target.closest('.brain3d__flows')) return;
+   drag=[e.clientX,e.clientY,G.rotation.y,G.rotation.x];
    wrap.setPointerCapture(e.pointerId); auto=false; });
  wrap.addEventListener('pointermove', e => { if(!drag) return;
    G.rotation.y = drag[2]+(e.clientX-drag[0])*.01;

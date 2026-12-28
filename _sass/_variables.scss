@@ -62,6 +62,12 @@ $venue-red                  : #c0392b;   // venue abbreviations
    The logo gold #b2916d is only 2.9:1 on white, so text uses #8a6d3b. */
 $xen-indigo                 : #3b2fb8;
 $xen-gold                   : #8a6d3b;
+
+/* institution colours, sampled from their logos and darkened where the
+   original was too light to read on white (all now >= 4.5:1) */
+$org-sjtu                   : #a80030;   // SJTU crimson
+$org-alibaba                : #c4520e;   // Alibaba orange, darkened from #f07830
+$org-cuhksz                 : #6b2b6b;   // CUHK-Shenzhen purple
 $est-amber                  : #b26a00;   // estimated (unannounced) deadlines
 $dartmouth-green-pale       : #E8F2ED;   // tinted fills
 $dartmouth-green-wash       : #F3F8F5;   // very light background
