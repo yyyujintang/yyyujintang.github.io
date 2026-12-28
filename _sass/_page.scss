@@ -1145,10 +1145,11 @@
 
 /* the visitor map is decorative: keep it small and out of the way */
 .visitor-map {
-  max-width: 250px;
-  margin: 1.6em auto 0;
-  text-align: center;
-  opacity: 0.85;
+  max-width: 190px;
+  margin: 0.7em 0 0;        // left-aligned with the icons above
+  opacity: 0.9;
+  // the widget paints a fixed blue; nudge it towards the XenFlow indigo
+  filter: hue-rotate(38deg) saturate(0.82);
 
   img,
   a img {
