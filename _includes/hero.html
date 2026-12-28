@@ -1,0 +1,29 @@
+{% assign a = site.author %}
+<div class="hero">
+  <div class="hero__body">
+    <p class="last-updated"><img src="images/dartmouth-mark.png" alt="Dartmouth College" class="dartmouth-mark"><em>Last updated: 28 December 2026</em></p>
+
+    <p>I'm a second-year CS PhD student at <a href="https://home.dartmouth.edu">Dartmouth</a> advised by Prof. <a href="https://nsingh1.host.dartmouth.edu/">Nikhil Singh</a>.</p>
+
+    <p class="hero__meta">Founder@<span class="xen"><span class="xen__x">Xen</span><span class="xen__f">Flow</span></span><img class="org-logo" src="images/xenflow-logo.svg" alt="" loading="lazy"> &middot;
+      Intern@<a href="https://damo.alibaba.com/">Alibaba DAMO Academy</a><img class="org-logo" src="images/alibaba-logo.png" alt="" loading="lazy"> &middot;
+      B.Eng@<a href="https://en.sjtu.edu.cn/">SJTU</a><img class="org-logo" src="images/sjtu-logo.png" alt="" loading="lazy"> &middot;
+      M.Sc@<a href="https://www.cuhk.edu.cn/en">CUHKSZ</a><img class="org-logo" src="images/cuhksz-logo.png" alt="" loading="lazy"></p>
+
+    <p>I study how AI agents <strong class="accent-indigo">build</strong> visual memory, and how visual memory <strong class="accent-gold">evolves</strong> over time.</p>
+
+    {% include brain3d.html %}
+
+    <p class="hero__meta">Representative work:</p>
+    <ul class="hero__works">
+      <li><a href="https://yyyujintang.github.io/DMV-Bench/">DMV-Bench</a> [EMNLP26]</li>
+    </ul>
+
+    <p class="hero__links">
+      {% if a.googlescholar %}<a href="{{ a.googlescholar }}" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>{% endif %}
+      {% if a.github %}<a href="https://github.com/{{ a.github }}" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
+      {% if a.linkedin %}<a href="{{ a.linkedin }}" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
+      {% if a.email %}<a href="mailto:{{ a.email }}" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>{% endif %}
+    </p>
+  </div>
+</div>

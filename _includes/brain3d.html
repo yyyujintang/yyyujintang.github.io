@@ -1,0 +1,151 @@
+<div class="brain3d">
+  <div id="b3wrap"><canvas id="b3" aria-label="Draggable 3D point-cloud brain showing visual and memory pathways"></canvas><div id="b3lab"></div><div id="b3msg">Drag to rotate &middot; loading 3D…</div></div>
+  <div class="brain3d__side">
+    <div class="brain3d__flows" id="flows"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// 3D point-cloud brain with region nodes and signal particles along a chosen pathway.
+{
+const $ = i => document.getElementById(i);
+
+const FLOWS = [
+ {id:'ventral', n:'Ventral', full:'Ventral stream: what',   c:0x4fd1c5, path:['eye','lgn','v1','v4','it','phc','hip'],
+  d:'Eye &rarr; LGN &rarr; V1 &rarr; V4 &rarr; IT &rarr; parahippocampal &rarr; hippocampus. Pixels are compressed into object identity, then bound into an episode.'},
+ {id:'dorsal', n:'Dorsal', full:'Dorsal stream: where',     c:0x8fb0ff, path:['eye','lgn','v1','dorsal','fef','pfc'],
+  d:'Eye &rarr; LGN &rarr; V1 &rarr; parietal &rarr; FEF &rarr; prefrontal. Computes location and where to look next, holding 3&ndash;4 objects in working memory.'},
+ {id:'attn', n:'Attention', full:'Attention: top-down',     c:0xffb36b, path:['pfc','fef','dorsal','v4','v1','lgn'],
+  d:'Goals in prefrontal cortex modulate V4, V1 and even LGN through FEF and parietal cortex, deciding which signals get through.'},
+ {id:'mem', n:'Encoding', full:'Encoding: into hippocampus', c:0xff6fa3, path:['it','erc','hip','phc'],
+  d:'Object information enters the hippocampus via entorhinal cortex and is bound to scene and landmark; writing is strongest at event boundaries.'},
+ {id:'replay', n:'Replay', full:'Replay: hippocampus &rarr; neocortex', c:0xd38cff, path:['hip','erc','ag','pfc'],
+  d:'During sleep the hippocampus replays at roughly 20&times; speed, sending traces to angular gyrus and prefrontal cortex, where they slowly become gist.'}];
+
+const POS = {eye:[-1.3,-.25,.32], lgn:[.05,-.12,.2], v1:[.98,0,.16], v4:[.66,-.28,.55], it:[0,-.45,.6],
+             dorsal:[.5,.52,.42], fef:[-.42,.48,.48], pfc:[-.82,.25,.4], erc:[-.18,-.45,.34],
+             hip:[.12,-.3,.34], phc:[.36,-.42,.38], ag:[.62,.25,.62]};
+
+const NAME = {eye:'Eye', lgn:'LGN', v1:'V1', v4:'V4', it:'IT', dorsal:'Parietal', fef:'FEF',
+              pfc:'PFC', erc:'Entorhinal', hip:'Hippocampus', phc:'Parahippocampal', ag:'Angular gyrus'};
+
+let cur = 'ventral';
+const msg = t => $('b3msg').textContent = t;
+
+function txt(){
+  $('flows').innerHTML = FLOWS.map(x =>
+    `<button data-flow="${x.id}" aria-pressed="${x.id==cur}" title="${x.full}">${x.n}</button>`).join('');
+}
+txt();
+$('flows').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) { cur = b.dataset.flow; txt(); if (window.B3) B3.set(); }
+});
+
+let T, wrap, cv, R;
+try {
+ if (!window.THREE) throw new Error('three.js did not load');
+ T = THREE; wrap = $('b3wrap'); cv = $('b3');
+ R = new T.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+ R.setPixelRatio(Math.min(2, devicePixelRatio));
+} catch (err) {
+ // no WebGL (disabled, unsupported, or blocked): say so instead of a dead black box
+ $('b3wrap').classList.add('is-off');
+ msg('This browser cannot show WebGL, so the 3D brain is unavailable.');
+}
+
+if (R) {
+ const scene = new T.Scene(), cam = new T.PerspectiveCamera(40,1,.1,50);
+ cam.position.set(0,.3,3.3); cam.lookAt(0,-.1,0);
+ const G = new T.Group(); scene.add(G); G.rotation.y = -.6;
+
+ // point cloud: cortex, cerebellum, brainstem
+ const P = [], C = [], pink = new T.Color(0xf3c6cc), deep = new T.Color(0xc98593);
+ const add = (x,y,z,c) => { P.push(x,y,z); C.push(c.r,c.g,c.b) };
+ for (let i=0;i<9000;i++){
+   let u=Math.random()*2-1, a=Math.random()*Math.PI*2, s=Math.sqrt(1-u*u);
+   let x=s*Math.cos(a), y=u, z=s*Math.sin(a);
+   const r=1+.05*Math.sin(11*x)*Math.sin(9*y)*Math.sin(10*z)+(Math.random()-.5)*.03;
+   x*=r; y*=r; z*=r; x*=1.05; y*=.7; z*=.78;
+   if (y<-.38 && x<.1) y = -.38+(y+.38)*.3;
+   z += Math.sign(z)*.04;
+   if (y<-.2 && x>-.2 && x<.6 && Math.abs(z)<.3) continue;
+   add(x,y,z, pink.clone().lerp(deep,(1-y)/2*.8));
+ }
+ for (let i=0;i<2200;i++){ let u=Math.random()*2-1,a=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u);
+   add(.72+s*Math.cos(a)*.36, -.55+u*.22, s*Math.sin(a)*.55, deep); }
+ for (let i=0;i<900;i++){ const h=Math.random(), a=Math.random()*Math.PI*2;
+   add(.32+h*.08+Math.cos(a)*.11, -.4-h*.75, Math.sin(a)*.11, deep); }
+
+ const geo = new T.BufferGeometry();
+ geo.setAttribute('position', new T.Float32BufferAttribute(P,3));
+ geo.setAttribute('color', new T.Float32BufferAttribute(C,3));
+ G.add(new T.Points(geo, new T.PointsMaterial({size:.018, vertexColors:true, transparent:true, opacity:.55, depthWrite:false})));
+
+ // eyes
+ [1,-1].forEach(s => { const m = new T.Mesh(new T.SphereGeometry(.13,24,16), new T.MeshBasicMaterial({color:0xf8f4f0}));
+   m.position.set(-1.3,-.25,.32*s); G.add(m); });
+
+ // region nodes, both hemispheres
+ const nodes = {};
+ Object.entries(POS).forEach(([k,p]) => { if (k=='eye') return;
+   nodes[k] = [1,-1].map(s => { const m = new T.Mesh(new T.SphereGeometry(.06,16,12),
+     new T.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.5}));
+     m.position.set(p[0],p[1],p[2]*s); G.add(m); return m; }); });
+
+ $('b3lab').innerHTML = Object.keys(POS).map(k => `<span data-k="${k}">${NAME[k]}</span>`).join('');
+
+ // particles travelling along the active pathway
+ let curve = null, line = null;
+ const NP = 60, pg = new T.BufferGeometry(), pp = new Float32Array(NP*3);
+ pg.setAttribute('position', new T.BufferAttribute(pp,3));
+ const pm = new T.PointsMaterial({size:.07, color:0xffffff, transparent:true, opacity:.95, depthWrite:false});
+ G.add(new T.Points(pg,pm));
+
+ window.B3 = { set(){
+   const f = FLOWS.find(x => x.id == cur);
+   curve = new T.CatmullRomCurve3(f.path.map(k => new T.Vector3(...POS[k])));
+   if (line) { G.remove(line); line.geometry.dispose(); }
+   line = new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(120)),
+     new T.LineBasicMaterial({color:f.c, transparent:true, opacity:.8}));
+   G.add(line); pm.color.set(f.c);
+   Object.entries(nodes).forEach(([k,ms]) => ms.forEach(m => { const on = f.path.includes(k);
+     m.material.color.set(on ? f.c : 0xffffff); m.material.opacity = on ? 1 : .35; m.scale.setScalar(on ? 1.7 : 1); }));
+   document.querySelectorAll('#b3lab span').forEach(s => s.classList.toggle('on', f.path.includes(s.dataset.k)));
+ }};
+ B3.set();
+
+ // drag to rotate
+ let drag = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+ wrap.addEventListener('pointerdown', e => { drag=[e.clientX,e.clientY,G.rotation.y,G.rotation.x];
+   wrap.setPointerCapture(e.pointerId); auto=false; });
+ wrap.addEventListener('pointermove', e => { if(!drag) return;
+   G.rotation.y = drag[2]+(e.clientX-drag[0])*.01;
+   G.rotation.x = Math.max(-.8, Math.min(.8, drag[3]+(e.clientY-drag[1])*.01)); });
+ wrap.addEventListener('pointerup', () => drag = null);
+
+ const size = () => { const w=wrap.clientWidth, h=wrap.clientHeight; if(!w) return;
+   R.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); };
+ new ResizeObserver(size).observe(wrap); size();
+ msg('Drag to rotate · lit nodes = regions on this pathway');
+
+ const v = new T.Vector3(), labs = [...document.querySelectorAll('#b3lab span')];
+ const loop = now => { requestAnimationFrame(loop);
+   if (auto) G.rotation.y += .003;
+   const t = now/1000;
+   for (let i=0;i<NP;i++){ const u=((t*.18)+i/NP)%1, p=curve.getPoint(u);
+     pp[i*3]=p.x; pp[i*3+1]=p.y; pp[i*3+2]=p.z; }
+   pg.attributes.position.needsUpdate = true;
+   G.updateMatrixWorld();
+   const w = wrap.clientWidth, h = wrap.clientHeight;
+   labs.forEach(s => { const p = POS[s.dataset.k];
+     v.set(p[0],p[1],p[2]).applyMatrix4(G.matrixWorld);
+     const front = v.z > -0.2; v.project(cam);
+     s.style.left = ((v.x+1)/2*w)+'px'; s.style.top = ((1-v.y)/2*h)+'px';
+     s.style.opacity = s.classList.contains('on') ? (front?1:.5) : 0; });
+   R.render(scene,cam); };
+ requestAnimationFrame(loop);
+}
+}
+</script>

@@ -814,6 +814,18 @@
   color: $venue-red;
 }
 
+.accent-green {
+  color: $dartmouth-green;
+}
+
+.accent-indigo {
+  color: $xen-indigo;
+}
+
+.accent-gold {
+  color: $xen-gold;
+}
+
 /* Dartmouth mark beside the last-updated line */
 .last-updated {
   display: flex;
@@ -1036,4 +1048,259 @@
   width: 1.05em;
   height: 1.05em;
   vertical-align: -0.17em;
+}
+
+/*
+   Minimal hero: avatar, intro, one row of icons
+   ========================================================================== */
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6em;
+  margin: 2.6em 0 2em;      // room below the masthead
+  padding-left: 0.6em;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 1.1em;
+    margin-top: 1.6em;
+    padding-left: 0;
+  }
+}
+
+/* XenFlow wordmark: indigo "Xen", gold "Flow" */
+.xen {
+  font-weight: 700;
+}
+
+.xen__x {
+  color: $xen-indigo;
+}
+
+.xen__f {
+  color: $xen-gold;
+}
+
+/* institution mark sitting just after its name */
+.org-logo {
+  width: 1.25em;
+  height: 1.25em;
+  margin-left: 0.28em;
+  object-fit: contain;
+  vertical-align: -0.28em;
+}
+
+.hero__works {
+  margin: 0.1em 0 0.6em;
+  padding-left: 1.15em;
+  color: $gray;
+  font-size: 0.93em;
+
+  li {
+    margin-bottom: 0.2em;
+    line-height: 1.6;
+  }
+}
+
+.hero__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 1.3em;         // the page is short now; give it room to breathe
+
+  p {
+    margin: 0 0 0.6em;
+    line-height: 1.65;
+  }
+}
+
+.page__content .hero__name {
+  margin: 0 0 0.4em;
+  padding: 0;
+  border: none;
+  border-bottom: none;
+  color: $dark-gray;
+  font-size: 2.05em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+
+  &::after {
+    content: none;
+  }
+}
+
+.hero__name-zh {
+  margin-left: 0.5em;
+  color: $gray;
+  font-size: 0.62em;
+  font-weight: 400;
+}
+
+.hero__meta {
+  color: $gray;
+  font-size: 0.93em;
+  line-height: 1.6;
+}
+
+/* the visitor map is decorative: keep it small and out of the way */
+.visitor-map {
+  max-width: 300px;
+  margin: 4em auto 0;
+  text-align: center;
+  opacity: 0.85;
+
+  img,
+  a img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.hero__links {
+  display: flex;
+  align-items: center;
+  gap: 0.95em;
+  margin-top: 0.7em;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5em;
+    height: 1.5em;
+    color: $gray;
+    font-size: 1.12em;
+    border-bottom: none;
+
+    &:hover {
+      color: $dartmouth-green;
+      border-bottom: none;
+    }
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+.page__content .hero__links a {
+  border-bottom: none;
+}
+
+/* with no sidebar rendered, the content column takes the full width
+   instead of leaving the sidebar's 19.5% empty on the left */
+#main > .page:first-child {
+  float: none;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/*
+   3D visual-memory brain (three.js point cloud)
+   ========================================================================== */
+
+.brain3d {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.1em;
+  margin: 1em 0 1.3em;
+  font-size: 0.82em;
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#b3wrap {
+  position: relative;
+  height: 300px;
+  background: #21122b;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+#b3 {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#b3lab span {
+  position: absolute;
+  transform: translate(-50%, -140%);
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #00000070;
+  color: #fff;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#b3msg {
+  position: absolute;
+  left: 12px;
+  bottom: 9px;
+  color: #c9b4c8;
+  font-size: 11px;
+}
+
+.brain3d__side {
+  align-self: center;
+}
+
+.brain3d__flows {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35em;
+  margin-bottom: 0.7em;
+
+  button {
+    padding: 0.2em 0.7em;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    background: #fff;
+    color: $gray;
+    font-family: $global-font-family;
+    font-size: 0.95em;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      border-color: $dartmouth-green;
+      color: $dartmouth-green;
+      font-weight: 700;
+    }
+  }
+}
+
+.brain3d__txt {
+  margin: 0 0 0.5em;
+  color: $gray;
+  line-height: 1.55;
+}
+
+.brain3d__note {
+  margin: 0;
+  color: lighten($gray, 18%);
+  font-size: 0.9em;
+}
+
+#b3wrap.is-off {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+
+  #b3 { display: none; }
+
+  #b3msg { position: static; text-align: center; padding: 0 1.4em; }
 }
