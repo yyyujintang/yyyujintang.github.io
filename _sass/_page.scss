@@ -1051,181 +1051,247 @@
 }
 
 /*
-   Minimal hero: avatar, intro, one row of icons
+   Editorial academic homepage
    ========================================================================== */
 
-.hero {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.6em;
-  margin: 0.9em 0 1.2em;    // sits close under the masthead
-  padding-left: 0.6em;
+/* --- shared ------------------------------------------------------------- */
 
-  @media (max-width: 600px) {
-    flex-direction: column;
-    gap: 1.1em;
-    margin-top: 0.8em;
-    padding-left: 0;
-  }
-}
-
-/* XenFlow wordmark: indigo "Xen", gold "Flow" */
-.xen {
-  font-weight: 700;
-}
-
-.xen__x {
-  color: $xen-indigo;
-}
-
-.xen__f {
-  color: $xen-gold;
-}
-
-/* institution mark sitting just after its name */
-.org-logo {
-  width: 1.25em;
-  height: 1.25em;
-  margin-left: 0.28em;
-  object-fit: contain;
-  vertical-align: -0.28em;
-}
-
-.hero__works {
-  margin: 0.1em 0 0.6em;
-  padding-left: 1.15em;
-  color: $gray;
-  font-size: 0.93em;
-
-  li {
-    margin-bottom: 0.2em;
-    line-height: 1.6;
-  }
-}
-
-.hero__body {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 1.12em;        // sized so the whole page fits one screen
-
-  p {
-    margin: 0 0 0.45em;
-    line-height: 1.6;
-  }
-}
-
-.page__content .hero__name {
-  margin: 0 0 0.4em;
+.label {
+  margin: 0 0 0.5em;
   padding: 0;
   border: none;
-  border-bottom: none;
-  color: $dark-gray;
-  font-size: 2.05em;
+  color: $gray;
+  font-size: 0.72em;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  &::after { content: none; }
+}
+
+/* The theme's `.page__content h2:not(.section-title)` draws a green bar and
+   indent. It has the same specificity as a plain `h2.label` rule but loads
+   later, so it wins; the doubled class out-ranks it. */
+.page__content h2.label.label {
+  margin-top: 0;
+  padding: 0 0 0.5em;
+  border: none;            // the theme adds a 4px green border-left
+
+  &::before { content: none; }
+}
+
+/* --- identity ----------------------------------------------------------- */
+
+.id {
+  margin: 0.4em 0 1.6em;
+  padding-bottom: 1.3em;
+  border-bottom: 1px solid $border-color;
+}
+
+.page__content .id__name {
+  margin: 0 0 0.12em;
+  padding: 0;
+  border: none;
+  color: $dark-gray;
+  font-size: 2.5em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   text-transform: none;
 
-  &::after {
-    content: none;
+  &::after { content: none; }
+}
+
+.id__role {
+  margin: 0 0 0.1em;
+  font-size: 1.14em;
+  color: $dark-gray;
+
+  a { color: $dartmouth-green; }
+}
+
+.id__mark {
+  width: 1.15em;
+  height: 1.15em;
+  margin-left: 0.4em;
+  object-fit: contain;
+  vertical-align: -0.24em;
+}
+
+.id__adv {
+  margin: 0;
+  color: $gray;
+
+  a { color: $dartmouth-green; }
+}
+
+.id__links {
+  display: flex;
+  gap: 0.95em;
+  margin: 0.8em 0 0;
+
+  a {
+    font-size: 1.05em;
+    border-bottom: none;
+    opacity: 0.9;
+    transition: opacity 0.15s ease;
+
+    &:hover { opacity: 1; }
   }
 }
 
-.hero__name-zh {
-  margin-left: 0.5em;
-  color: $gray;
-  font-size: 0.62em;
-  font-weight: 400;
+/* each mark in its own colour rather than a row of grey */
+.page__content .id__links {
+  .ic--scholar  { color: #4285f4; }   // Google blue
+  .ic--github   { color: $github-color; }
+  .ic--linkedin { color: $linkedin-color; }
+  .ic--email    { color: $venue-red; }
+  .ic--ddl      { color: $xen-gold; }
 }
 
-.hero__meta {
+.page__content .id__links a { border-bottom: none; }
+
+/* --- experience timeline ------------------------------------------------ */
+
+.tl {
+  margin-bottom: 2.2em;
+}
+
+.tl__track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // the line the milestones sit on
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 13px;
+    height: 2px;
+    background: $border-color;
+  }
+
+  @media (max-width: 720px) {
+    flex-direction: column;
+    gap: 0.75em;
+
+    &::before {
+      left: 13px;
+      right: auto;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      height: auto;
+    }
+  }
+}
+
+.tl__item {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.4;
+
+  @media (max-width: 720px) {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.45em;
+    text-align: left;
+  }
+}
+
+.tl__logo {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0.45em;
+  padding: 3px;
+  border-radius: 50%;
+  background: #fff;        // masks the line behind the mark
+  object-fit: contain;
+
+  @media (max-width: 720px) {
+    flex: 0 0 28px;
+    margin-bottom: 0;
+    align-self: center;
+  }
+}
+
+.tl__org {
+  color: $dartmouth-green;
+  font-weight: 700;
+  font-size: 0.95em;
+}
+
+.tl__role {
   color: $gray;
-  font-size: 0.93em;
+  font-size: 0.86em;
+}
+
+.tl__yr {
+  color: lighten($gray, 15%);
+  font-size: 0.8em;
+}
+
+.page__content a.tl__org.xen {
+  .xen__x { color: $xen-indigo; }
+  .xen__f { color: $xen-gold; }
+}
+
+/* --- research ----------------------------------------------------------- */
+
+.research {
+  margin-bottom: 2.2em;
+}
+
+.research__q {
+  margin: 0 0 0.9em;
+  color: $dark-gray;
+  font-size: 1.42em;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.research__i {
+  margin: 0 0 0.9em;
+  color: $gray;
   line-height: 1.6;
 }
 
-/* the visitor map is decorative: keep it small and out of the way */
-.visitor-map {
-  max-width: 190px;
-  margin: 0.7em 0 0;        // left-aligned with the icons above
-  opacity: 0.9;
-  // the widget paints a fixed blue; nudge it towards the XenFlow indigo
-  filter: hue-rotate(38deg) saturate(0.82);
-
-  img,
-  a img {
-    width: 100%;
-    height: auto;
-  }
+.k-indigo {
+  color: $xen-indigo;
+  font-weight: 700;
 }
 
-.hero__links {
-  display: flex;
-  align-items: center;
-  gap: 0.95em;
-  margin-top: 0.7em;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5em;
-    height: 1.5em;
-    color: $gray;
-    font-size: 1.12em;
-    border-bottom: none;
-
-    &:hover {
-      color: $dartmouth-green;
-      border-bottom: none;
-    }
-  }
-
-  svg {
-    display: block;
-  }
+.k-gold {
+  color: $xen-gold;
+  font-weight: 700;
 }
 
-.page__content .hero__links a {
-  border-bottom: none;
-}
-
-/* with no sidebar rendered, the content column takes the full width
-   instead of leaving the sidebar's 19.5% empty on the left */
-#main > .page:first-child {
-  float: none;
-  width: 100%;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-/*
-   3D visual-memory brain (three.js point cloud)
-   ========================================================================== */
+/* --- 3D brain ----------------------------------------------------------- */
 
 .brain3d {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 1.1em;
-  margin: 0.7em 0 0.9em;
-  font-size: 0.8em;
-
-  @media (max-width: 860px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  margin: 0;
 }
 
 #b3wrap {
   position: relative;
-  height: 232px;
+  height: 300px;
   background: #21122b;
   border-radius: 12px;
   overflow: hidden;
   touch-action: none;
   cursor: grab;
 
-  &:active {
-    cursor: grabbing;
-  }
+  &:active { cursor: grabbing; }
 }
 
 #b3 {
@@ -1248,51 +1314,44 @@
 
 #b3msg {
   position: absolute;
-  left: 12px;
-  bottom: 9px;
+  left: 13px;
+  top: 11px;
   color: #c9b4c8;
   font-size: 11px;
 }
 
-.brain3d__side {
-  align-self: center;
-}
-
+/* pathway tabs along the bottom of the visualisation */
 .brain3d__flows {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35em;
-  margin-bottom: 0.7em;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.15em;
+  padding: 0.5em 0.6em;
+  background: linear-gradient(to top, #21122bEE 55%, transparent);
 
   button {
-    padding: 0.2em 0.7em;
-    border: 1px solid $border-color;
+    padding: 0.2em 0.85em;
+    border: none;
     border-radius: 999px;
-    background: #fff;
-    color: $gray;
+    background: transparent;
+    color: #b49fb3;
     font-family: $global-font-family;
-    font-size: 0.95em;
+    font-size: 0.78em;
+    letter-spacing: 0.02em;
     cursor: pointer;
 
+    &:hover { color: #fff; }
+
     &[aria-pressed="true"] {
-      border-color: $dartmouth-green;
-      color: $dartmouth-green;
+      background: #ffffff1f;
+      color: #fff;
       font-weight: 700;
     }
   }
-}
-
-.brain3d__txt {
-  margin: 0 0 0.5em;
-  color: $gray;
-  line-height: 1.55;
-}
-
-.brain3d__note {
-  margin: 0;
-  color: lighten($gray, 18%);
-  font-size: 0.9em;
 }
 
 #b3wrap.is-off {
@@ -1301,7 +1360,157 @@
   justify-content: center;
   height: 150px;
 
-  #b3 { display: none; }
+  #b3, .brain3d__flows { display: none; }
 
   #b3msg { position: static; text-align: center; padding: 0 1.4em; }
+}
+
+/* --- selected research -------------------------------------------------- */
+
+.work {
+  margin-bottom: 2.4em;
+}
+
+/* a narrow colour stripe down the left of each entry, as on Kaiming He's page */
+.pub {
+  padding-left: 1em;
+  border-left: 10px solid $dartmouth-green;
+  line-height: 1.5;
+
+  p { margin: 0; }
+}
+
+.pub__t {
+  font-style: italic;
+
+  a { color: $dartmouth-green-accent; }   // a shade lighter than the bar
+  a:hover { color: $dartmouth-green; }
+}
+
+.pub__a,
+.pub__v {
+  font-size: 0.92em;
+  color: $gray;
+}
+
+.pub__v b { color: $venue-red; }
+
+.pub__l {
+  margin-top: 0.15em !important;
+  font-size: 0.88em;
+
+  a {
+    margin-right: 1.1em;
+    color: $dartmouth-green-accent;
+
+    &:hover { color: $dartmouth-green; }
+  }
+}
+
+/* the parenthetical rides along with the small-caps label but keeps
+   normal case and letter spacing */
+.label__note {
+  margin-left: 0.5em;
+  font-size: 1.1em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+
+  a { color: $dartmouth-green-accent; }
+  a:hover { color: $dartmouth-green; }
+}
+
+/* --- footer ------------------------------------------------------------- */
+
+.pfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2em;
+  padding-top: 1.1em;
+  border-top: 1px solid $border-color;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.pfoot__t {
+  margin: 0;
+  color: lighten($gray, 12%);
+  font-size: 0.82em;
+}
+
+.visitor-map {
+  flex: 0 0 auto;
+  width: 150px;
+  overflow: hidden;
+  border-radius: 4px;
+  opacity: 0.85;
+  filter: hue-rotate(38deg) saturate(0.82);
+  line-height: 0;
+
+  img, a img, > a, > div { max-width: 100%; height: auto; }
+}
+
+/* --- full publication list page ----------------------------------------- */
+
+.page__content .pubs__h {
+  margin: 0.4em 0 0.3em;
+  padding: 0;
+  border: none;
+  color: $dark-gray;
+  font-size: 1.8em;
+  font-weight: 700;
+  text-transform: none;
+
+  &::after { content: none; }
+}
+
+.pubs__note {
+  margin: 0 0 1.8em;
+  color: $gray;
+  font-size: 0.9em;
+}
+
+/* entries stack on this page, so give each one room */
+.page__content .pub + .pub,
+.page__content h2.label + .pub {
+  margin-top: 1.1em;
+}
+
+.page__content h2.label {
+  margin-top: 2em;
+}
+
+.page__content h2.label:first-of-type {
+  margin-top: 0;
+}
+
+.page__content h3.pubs__yr {
+  margin: 1.5em 0 0.6em;
+  padding: 0 0 0.2em;
+  border: none;
+  border-bottom: 1px solid $border-color;
+  color: $gray;
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: none;
+
+  &::before, &::after { content: none; }
+}
+
+.page__content h2.label + .pubs__yr {
+  margin-top: 0.4em;
+}
+
+/* category headings need air after the previous entry */
+.pubs__h ~ h2.label.label {
+  margin-top: 2.6em;
+}
+
+.pubs__note + h2.label.label {
+  margin-top: 0;
 }

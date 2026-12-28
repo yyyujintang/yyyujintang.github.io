@@ -1,33 +1,77 @@
 {% assign a = site.author %}
-<div class="hero">
-  <div class="hero__body">
-    <p class="last-updated"><img src="images/dartmouth-mark.png" alt="Dartmouth College" class="dartmouth-mark"><em>Last updated: 28 December 2026</em></p>
 
-    <p>I'm a second-year CS PhD student at <a href="https://home.dartmouth.edu">Dartmouth</a> advised by Prof. <a href="https://nsingh1.host.dartmouth.edu/">Nikhil Singh</a>.</p>
+<header class="id">
+  <h1 class="id__name">{{ a.name }}</h1>
+  <p class="id__role">CS PhD Student &middot; <a href="https://home.dartmouth.edu">Dartmouth College</a><img class="id__mark" src="images/dartmouth-mark.png" alt=""></p>
+  <p class="id__adv">Advised by Prof. <a href="https://nsingh1.host.dartmouth.edu/">Nikhil Singh</a></p>
+  <p class="id__links">
+    {% if a.googlescholar %}<a href="{{ a.googlescholar }}" aria-label="Google Scholar" class="ic ic--scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>{% endif %}
+    {% if a.github %}<a href="https://github.com/{{ a.github }}" aria-label="GitHub" class="ic ic--github"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
+    {% if a.linkedin %}<a href="{{ a.linkedin }}" aria-label="LinkedIn" class="ic ic--linkedin"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
+    {% if a.email %}<a href="mailto:{{ a.email }}" aria-label="Email" class="ic ic--email"><i class="fas fa-envelope" aria-hidden="true"></i></a>{% endif %}
+    <a href="/ai-conf-ddl.html" aria-label="AI conference deadlines" title="AI conference deadlines" class="ic ic--ddl"><i class="fas fa-hourglass-half" aria-hidden="true"></i></a>
+  </p>
+</header>
 
-    <p class="hero__meta">Founder@<span class="xen"><span class="xen__x">Xen</span><span class="xen__f">Flow</span></span><img class="org-logo" src="images/xenflow-logo.svg" alt="" loading="lazy"> &middot;
-      Intern@<a href="https://damo.alibaba.com/">Alibaba DAMO Academy</a><img class="org-logo" src="images/alibaba-logo.png" alt="" loading="lazy"> &middot;
-      B.Eng@<a href="https://en.sjtu.edu.cn/">SJTU</a><img class="org-logo" src="images/sjtu-logo.png" alt="" loading="lazy"> &middot;
-      M.Sc@<a href="https://www.cuhk.edu.cn/en">CUHKSZ</a><img class="org-logo" src="images/cuhksz-logo.png" alt="" loading="lazy"></p>
+<section class="tl">
+  <h2 class="label">Experience</h2>
+  <ol class="tl__track">
+    <li class="tl__item">
+      <img class="tl__logo" src="images/sjtu-logo.png" alt="">
+      <a class="tl__org" href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a>
+      <span class="tl__role">B.Eng.</span>
+      <span class="tl__yr">2017&ndash;2021</span>
+    </li>
+    <li class="tl__item">
+      <img class="tl__logo" src="images/cuhksz-logo.png" alt="">
+      <a class="tl__org" href="https://www.cuhk.edu.cn/en">The Chinese University of Hong Kong, Shenzhen</a>
+      <span class="tl__role">M.Sc.</span>
+      <span class="tl__yr">2021&ndash;2023</span>
+    </li>
+    <li class="tl__item">
+      <img class="tl__logo" src="images/alibaba-logo.png" alt="">
+      <a class="tl__org" href="https://damo.alibaba.com/">Alibaba DAMO Academy</a>
+      <span class="tl__role">Research Intern</span>
+      <span class="tl__yr">2025</span>
+    </li>
+    <li class="tl__item">
+      <img class="tl__logo" src="images/dartmouth-mark.png" alt="">
+      <a class="tl__org" href="https://home.dartmouth.edu">Dartmouth College</a>
+      <span class="tl__role">CS PhD</span>
+      <span class="tl__yr">2025&ndash;now</span>
+    </li>
+    <li class="tl__item">
+      <img class="tl__logo" src="images/xenflow-logo.svg" alt="">
+      <a class="tl__org xen" href="https://xenflow.org/en/"><span class="xen__x">Xen</span><span class="xen__f">Flow</span></a>
+      <span class="tl__role">Founder</span>
+      <span class="tl__yr">2026&ndash;now</span>
+    </li>
+  </ol>
+</section>
 
-    <p>I study how AI agents <strong class="accent-indigo">build</strong> visual memory, and how visual memory <strong class="accent-gold">evolves</strong> over time.</p>
+<section class="research">
+  <h2 class="label">Research</h2>
+  <p class="research__q">I study how AI agents <b class="k-indigo">build</b> visual memory, and how it <b class="k-gold">evolves</b> over time.</p>
+  {% include brain3d.html %}
+</section>
 
-    {% include brain3d.html %}
-
-    <p class="hero__meta">Representative work:</p>
-    <ul class="hero__works">
-      <li><a href="https://yyyujintang.github.io/DMV-Bench/">DMV-Bench</a> [EMNLP26]</li>
-    </ul>
-
-    <p class="hero__links">
-      {% if a.googlescholar %}<a href="{{ a.googlescholar }}" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>{% endif %}
-      {% if a.github %}<a href="https://github.com/{{ a.github }}" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
-      {% if a.linkedin %}<a href="{{ a.linkedin }}" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
-      {% if a.email %}<a href="mailto:{{ a.email }}" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>{% endif %}
+<section class="work">
+  <h2 class="label">Selected Research <span class="label__note">(see the <a href="/publications.html">full publication list</a>)</span></h2>
+  <article class="pub">
+    <p class="pub__t"><a href="https://yyyujintang.github.io/DMV-Bench/">DMV-Bench: Diagnosing Long-Horizon Multimodal Agents&rsquo; Visual Memory with Incidental Cue Injection</a></p>
+    <p class="pub__a"><b>Yujin Tang</b>, Chenming Shang, Ruize Xu, Nikhil Singh</p>
+    <p class="pub__v">Conference on Empirical Methods in Natural Language Processing (<b>EMNLP</b>), 2026</p>
+    <p class="pub__l">
+      <a href="https://yyyujintang.github.io/DMV-Bench/">website</a>
+      <a href="https://aclanthology.org/2026.emnlp-main.1892/">paper</a>
+      <a href="https://github.com/yyyujintang/DMV-Bench">code</a>
     </p>
+  </article>
+</section>
 
-    <div class="visitor-map">
-<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=DpZkNL3LsLmeQRxUKn0lTTI5TvgkpddDlnJpErWoftQ&cl=ffffff&w=a"></script>
-</div>
+<footer class="pfoot">
+  <p class="pfoot__t">Last updated: 28 December 2026</p>
+  <div class="visitor-map">
+    <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=DpZkNL3LsLmeQRxUKn0lTTI5TvgkpddDlnJpErWoftQ&cl=ffffff&w=a"></script>
   </div>
-</div>
+</footer>
